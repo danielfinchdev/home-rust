@@ -138,7 +138,9 @@ pub(crate) fn failed(error: tungstenite::Error) -> Error {
         }
         tungstenite::Error::ConnectionClosed
         | tungstenite::Error::AlreadyClosed
-        | tungstenite::Error::Protocol(ProtocolError::ResetWithoutClosingHandshake) => closed(),
+        | tungstenite::Error::Protocol(
+            ProtocolError::ResetWithoutClosingHandshake | ProtocolError::HandshakeIncomplete,
+        ) => closed(),
         _ => Error::Protocol(error.to_string()),
     }
 }
